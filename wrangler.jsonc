@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suchi-professional-website",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "exclude": [
+      "README.md",
+      "wrangler.jsonc"
+    ]
+  }
+}
