@@ -1,1 +1,800 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SUCHI Professional & Technical Services | Business Solutions</title>
+
+  <meta name="description" content="SUCHI Professional & Technical Services provides professional business, finance and technology solutions to help organisations grow.">
+  <meta name="theme-color" content="#101d35">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101d35;
+      --navy-light: #1b3154;
+      --gold: #c69a50;
+      --cream: #f7f8fa;
+      --white: #ffffff;
+      --text: #263449;
+      --muted: #718096;
+      --border: #e7ebf0;
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #dce4ef;
+      font-size: 13px;
+      padding: 9px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: var(--gold);
+      border-radius: 11px;
+      font-family: Manrope, sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-name small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 21px;
+      border-radius: 7px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .nav-cta:hover, .btn:hover {
+      background: #d8b16e;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(198,154,80,.19), transparent 30%),
+        linear-gradient(115deg, #101d35 0%, #1b3154 100%);
+      color: white;
+      padding: 105px 0 110px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(39px, 6vw, 67px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #d7dfeb;
+      max-width: 650px;
+      font-size: 17px;
+      margin-bottom: 33px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+      padding: 12px 21px;
+      border-radius: 7px;
+      font-weight: 700;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.1);
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 43px;
+    }
+
+    .section-heading h2 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(29px, 4vw, 42px);
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-panel {
+      min-height: 330px;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-panel::after {
+      content: "S";
+      position: absolute;
+      right: 5px;
+      bottom: -105px;
+      font-family: Manrope, sans-serif;
+      font-size: 330px;
+      font-weight: 800;
+      color: rgba(255,255,255,.045);
+    }
+
+    .about-panel h3 {
+      color: var(--gold);
+      font-family: Manrope, sans-serif;
+      font-size: 26px;
+      max-width: 350px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-panel p {
+      color: #d4ddea;
+      margin-top: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-copy h2 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      font-size: 34px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .text-link {
+      display: inline-block;
+      color: var(--navy);
+      font-weight: 800;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 4px;
+      margin-top: 8px;
+    }
+
+    .services {
+      background: var(--cream);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(16,29,53,.08);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #f5eddf;
+      color: var(--navy);
+      border-radius: 10px;
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 11px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .approach-item {
+      border-left: 3px solid var(--gold);
+      padding-left: 22px;
+    }
+
+    .approach-item h3 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      margin-bottom: 9px;
+    }
+
+    .approach-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      color: #cbd5e3;
+      margin-bottom: 23px;
+    }
+
+    .contact-details {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .contact-details h3 {
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .contact-details a {
+      color: white;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-details a:hover {
+      color: var(--gold);
+    }
+
+    footer {
+      background: #0a1426;
+      color: #cbd5e3;
+      padding: 27px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        padding: 24px 5%;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-panel {
+        padding: 30px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Professional solutions. Practical results.</span>
+      <span>Serving businesses and organisations</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="brand" aria-label="SUCHI home">
+        <div class="brand-mark">S</div>
+        <div class="brand-name">
+          SUCHI
+          <small>Professional & Technical Services</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#contact" class="nav-cta">Contact Us</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">SUCHI Professional & Technical Services</div>
+
+          <h1>
+            Professional insight.
+            <span>Practical solutions.</span>
+          </h1>
+
+          <p>
+            We support businesses and organisations with professional,
+            financial and technology-driven solutions designed to improve
+            operations, strengthen decisions and support sustainable growth.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn">Explore Our Services</a>
+            <a href="#contact" class="btn-outline">Let's Talk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-panel">
+          <h3>Building stronger businesses through professional solutions.</h3>
+          <p>
+            A commitment to professionalism, accountability and continuous
+            improvement.
+          </p>
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow">Who We Are</div>
+          <h2>Professional services for a changing business environment.</h2>
+
+          <p>
+            SUCHI Professional & Technical Services is a professional services
+            business focused on helping organisations address business
+            challenges through structured thinking, practical expertise and
+            technology-enabled solutions.
+          </p>
+
+          <p>
+            Our approach combines professional insight with practical
+            implementation, helping clients improve how they plan, manage
+            resources and operate.
+          </p>
+
+          <a href="#contact" class="text-link">Connect with SUCHI →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">What We Do</div>
+          <h2>Our professional service areas</h2>
+          <p>
+            Practical support across business management, financial
+            administration and technology-enabled operations.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Accounting & Financial Support</h3>
+            <p>
+              Accounting support, financial reporting, reconciliations
+              and management information for better business decisions.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◈</div>
+            <h3>Business Advisory</h3>
+            <p>
+              Business planning, operational improvement and structured
+              professional support for growing organisations.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Technology & Digital Solutions</h3>
+            <p>
+              Digital transformation thinking and technology-enabled
+              solutions that support more efficient business operations.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◎</div>
+            <h3>Business Process Improvement</h3>
+            <p>
+              Practical approaches to workflows, internal processes,
+              controls and organisational efficiency.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◫</div>
+            <h3>Professional & Administrative Support</h3>
+            <p>
+              Structured administrative and business support designed
+              around organisational requirements.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">↗</div>
+            <h3>SME Development Support</h3>
+            <p>
+              Support for small and medium-sized businesses seeking
+              stronger systems, improved visibility and sustainable growth.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">How We Work</div>
+          <h2>A practical approach to delivering value</h2>
+          <p>
+            We focus on understanding the challenge, developing a workable
+            solution and supporting effective implementation.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+
+          <div class="approach-item">
+            <h3>01. Understand</h3>
+            <p>
+              We seek to understand the client's objectives, challenges
+              and operating environment before proposing solutions.
+            </p>
+          </div>
+
+          <div class="approach-item">
+            <h3>02. Develop</h3>
+            <p>
+              We identify practical options and develop structured
+              approaches aligned with the client's requirements.
+            </p>
+          </div>
+
+          <div class="approach-item">
+            <h3>03. Deliver</h3>
+            <p>
+              We focus on implementation, accountability and continuous
+              improvement to support meaningful outcomes.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+
+        <div>
+          <div class="eyebrow">Get in Touch</div>
+          <h2>Let's discuss how we can support your business.</h2>
+          <p>
+            Whether you are starting a business, improving existing
+            operations or exploring professional support, we welcome
+            an opportunity to understand your needs.
+          </p>
+
+          <a class="btn"
+             href="mailto:suchiprofessionalandtechnicals@gmail.com?subject=Business%20Enquiry">
+            Send an Enquiry
+          </a>
+        </div>
+
+        <div class="contact-details">
+          <h3>Contact Information</h3>
+          <p>
+            <strong>Email</strong><br>
+            <a href="mailto:suchiprofessionalandtechnicals@gmail.com">
+              suchiprofessionalandtechnicals@gmail.com
+            </a>
+          </p>
+          <p>
+            <strong>Business</strong><br>
+            SUCHI Professional & Technical Services
+          </p>
+          <p>
+            <strong>Enquiries</strong><br>
+            Contact us by email to discuss your requirements.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> SUCHI Professional & Technical Services.</span>
+      <span>Professional insight. Practical solutions.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+
